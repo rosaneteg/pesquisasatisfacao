@@ -1,0 +1,373 @@
+/* Paleta rosa moderna */
+:root {
+    --rosa-50: #fff5f8;
+    --rosa-100: #ffe4ed;
+    --rosa-200: #ffc5d8;
+    --rosa-400: #f472a6;
+    --rosa-500: #ec4899;
+    --rosa-600: #db2777;
+    --rosa-700: #be185d;
+    --rosa-900: #831843;
+    --texto: #57243a;
+    --cinza-rosa: #927384;
+    --branco: #ffffff;
+    --sucesso: #b4538a;
+    --erro: #c02656;
+}
+
+/* Configurações gerais */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 48px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    background-color: #fbf3e9;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='%23efb3c8' opacity='.8'%3E%3Cpath d='M24 28l2.8 6.2 6.7.8-5 4.5 1.3 6.6-5.8-3.4-5.8 3.4 1.3-6.6-5-4.5 6.7-.8z'/%3E%3Cpath d='M145 17l2 4.4 4.8.6-3.6 3.2.9 4.7-4.1-2.4-4.2 2.4.9-4.7-3.5-3.2 4.7-.6z'/%3E%3Cpath d='M102 94l3.2 7.1 7.7.9-5.7 5.1 1.5 7.6-6.7-3.9-6.6 3.9 1.5-7.6-5.8-5.1 7.7-.9z'/%3E%3Cpath d='M55 145l1.9 4.2 4.6.5-3.4 3.1.9 4.5-4-2.3-4 2.3.9-4.5-3.4-3.1 4.6-.5z'/%3E%3Cpath d='M158 132l2.7 6 6.5.7-4.8 4.4 1.2 6.4-5.6-3.3-5.6 3.3 1.3-6.4-4.9-4.4 6.5-.7z'/%3E%3C/g%3E%3Cg fill='%23d98ba9' opacity='.45'%3E%3Ccircle cx='78' cy='48' r='2'/%3E%3Ccircle cx='130' cy='75' r='2.5'/%3E%3Ccircle cx='25' cy='112' r='1.8'/%3E%3Ccircle cx='170' cy='58' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+}
+
+.container {
+    width: min(680px, 100%);
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 38px;
+    border: 1px solid rgba(236, 72, 153, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(190, 24, 93, 0.14);
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    margin: 0 0 8px;
+    color: var(--rosa-700);
+    font-size: clamp(1.75rem, 5vw, 2.35rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+.subtitulo {
+    margin: 0 0 28px;
+    color: var(--cinza-rosa);
+    font-size: 0.95rem;
+}
+
+.campo {
+    margin-bottom: 20px;
+    border: none;
+    padding: 0;
+}
+
+label,
+legend {
+    display: block;
+    margin-bottom: 8px;
+    padding: 0;
+    color: var(--texto);
+    font-weight: 700;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+    border: 2px solid var(--rosa-100);
+    border-radius: 12px;
+    background: var(--rosa-50);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #b08a9b;
+}
+
+textarea {
+    min-height: 112px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--rosa-400);
+    background: var(--branco);
+    box-shadow: 0 0 0 4px rgba(244, 114, 166, 0.16);
+}
+
+/* Estados de validação  */
+.campo.invalido input[type="text"],
+.campo.invalido input[type="email"],
+.campo.invalido input[type="number"],
+.campo.invalido select,
+.campo.invalido textarea {
+    border-color: var(--erro);
+    background: #fff7f8;
+}
+
+.campo.valido input[type="text"],
+.campo.valido input[type="email"],
+.campo.valido input[type="number"],
+.campo.valido select,
+.campo.valido textarea {
+    border-color: #d88bab;
+}
+
+.erro {
+    display: block;
+    min-height: 18px;
+    margin-top: 6px;
+    color: var(--erro);
+    font-size: 0.84rem;
+}
+
+/* Tratamento do checkbox */
+.opcao {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+    color: var(--texto);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--rosa-500);
+}
+
+/* Nota - transformar o radio em formato de botão */
+.opcoes-nota {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.opcoes-nota label {
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Esconder o radio original, mas manter le acessível pelo teclado */
+.opcoes-nota input {
+    position: absolute;
+    opacity: 0;
+}
+
+.opcoes-nota span {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 2px solid var(--rosa-200);
+    border-radius: 50%;
+    background: var(--branco);
+    color: var(--rosa-700);
+    font-weight: 800;
+    transition: all 0.2s;
+}
+
+.opcoes-nota label:hover span {
+    border-color: var(--rosa-400);
+    background: var(--rosa-50);
+    transform: translateY(-2px);
+}
+
+/* Pintando a bolinha quandoi o usuário marcar a nota */
+.opcoes-nota input:checked + span {
+    border-color: var(--rosa-500);
+    background: var(--rosa-500);
+    color: var(--branco);
+    box-shadow: 0 8px 18px rgba(236, 72, 153, 0.25);
+}
+
+/* colocando sombra quando item receber o foco */
+.opcoes-nota input:focus-visible + span {
+    box-shadow: 0 0 0 4px rgba(244, 114, 166, 0.25);
+}
+
+/* Campo inválido - se não informar a nota, quero que a borda fique vermelha*/
+.campo.invalido .opcoes-nota span {
+    border-color: var(--erro);
+}
+
+/* Estilizando o contador */
+.contador {
+    display: block;
+    margin-top: 6px;
+    color: var(--cinza-rosa);
+    text-align: right;
+}
+
+/* Arrumar o estilo do botão */
+.botao {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--rosa-500), var(--rosa-700));
+    color: var(--branco);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(190, 24, 93, 0.22);
+    transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+}
+
+.botao:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.08);
+    box-shadow: 0 14px 28px rgba(190, 24, 93, 0.28);
+}
+
+.botao:active {
+    transform: translateY(0);
+}
+
+.resumo {
+    list-style: none;
+    margin: 22px 0;
+    padding: 0;
+    border: 1px solid var(--rosa-100);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.resumo li {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--rosa-100);
+    background: var(--rosa-50);
+}
+
+.resumo li:last-child {
+    border-bottom: none;
+}
+
+.resumo strong {
+    color: var(--rosa-700);
+}
+
+.lista-erros {
+    margin: 18px 0 24px;
+    padding: 16px 16px 16px 38px;
+    border-radius: 12px;
+    background: #fff1f4;
+    color: var(--erro);
+}
+
+.titulo-erro,
+.titulo-sucesso {
+    color: var(--rosa-700);
+}
+
+.link-voltar {
+    text-decoration: none;
+}
+
+body {
+    position: relative;
+}
+
+.navegacao {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.navegacao a {
+    padding: 9px 14px;
+    border: 1px solid var(--rosa-200);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--rosa-700);
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(190, 24, 93, 0.10);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.navegacao a:hover {
+    background: var(--rosa-50);
+    transform: translateY(-2px);
+}
+
+.campo-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.mensagem-sucesso {
+    margin: 22px 0;
+    padding: 18px;
+    border: 1px solid var(--rosa-100);
+    border-radius: 14px;
+    background: var(--rosa-50);
+    color: var(--rosa-700);
+    text-align: center;
+}
+
+@media (max-width: 560px) {
+    body {
+        align-items: flex-start;
+        padding: 18px 12px;
+    }
+
+    .container {
+        padding: 24px 18px;
+        border-radius: 18px;
+    }
+
+    .opcoes-nota {
+        gap: 7px;
+    }
+
+    .opcoes-nota span {
+        width: 44px;
+        height: 44px;
+    }
+
+    .campo-duplo {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .navegacao {
+        position: static;
+        width: 100%;
+        margin: 0 0 14px;
+        justify-content: flex-end;
+    }
+}
+
