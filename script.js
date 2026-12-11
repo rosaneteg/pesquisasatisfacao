@@ -126,7 +126,7 @@ campo("comentario").addEventListener("input", () => {
  
 // VAMOS TRABALHAR O ENVIO DO FORMULÁRIO
 form.addEventListener("submit", (evento) => {
-    //impredir o envio automático do formulário, sem validar os campos antes
+    //impedir o envio automático do formulário, sem validar os campos antes
     evento.preventDefault();
  
     let primeiroInvalido = null;
@@ -152,3 +152,19 @@ form.addEventListener("submit", (evento) => {
     form.submit();
  
 });
+ 
+// Ao clicar, mostra a data e hora atuais no navegador
+const botaoDataHora = document.getElementById("botao-data-hora");
+const dataHoraAtual = document.getElementById("data-hora-atual");
+
+if (botaoDataHora && dataHoraAtual) {
+    botaoDataHora.addEventListener("click", () => {
+        const agora = new Date();
+        const formato = new Intl.DateTimeFormat("pt-BR", {
+            dateStyle: "short",
+            timeStyle: "medium"
+        });
+
+        dataHoraAtual.textContent = formato.format(agora);
+    });
+}
